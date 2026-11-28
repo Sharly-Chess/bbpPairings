@@ -18,14 +18,17 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: ubuntu-latest
+          # Linux builds stay on 24.04: the ubuntu-26.04 image installs Ubuntu's
+          # amd64v3 packages, whose gcc and crt files make the binary need
+          # x86-64-v3 (AVX2) and glibc 2.43.
+          - os: ubuntu-24.04
             name: Linux x86_64
             artifact_name: bbpPairings-linux-x86_64
             make_target: bbpPairings.exe
             compiler: gcc
             arch: x86_64
 
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             name: Linux ARM64
             artifact_name: bbpPairings-linux-arm64
             make_target: bbpPairings.exe
@@ -67,7 +70,7 @@ jobs:
         choco install make
 
     - name: Install dependencies on Ubuntu
-      if: matrix.os == 'ubuntu-latest'
+      if: startsWith(matrix.os, 'ubuntu-')
       run: |
         sudo apt-get update
         sudo apt-get install -y build-essential
@@ -92,12 +95,32 @@ jobs:
       if: matrix.os != 'windows-latest'
       run: |
         export COMP=${{ matrix.compiler }}
-        if [ "${{ matrix.arch }}" = "arm64" ] && [ "${{ matrix.os }}" = "ubuntu-latest" ]; then
+        if [ "${{ matrix.arch }}" = "arm64" ] && [[ "${{ matrix.os }}" == ubuntu-* ]]; then
           make CXX=aarch64-linux-gnu-g++ CC=aarch64-linux-gnu-gcc ${{ matrix.make_target }}
+        elif [[ "${{ matrix.os }}" == ubuntu-* ]]; then
+          # Pin the x86-64 baseline so that a compiler defaulting to a higher
+          # ISA level cannot raise the CPU the binary needs.
+          make arch_flags="-march=x86-64 -mtune=generic" ${{ matrix.make_target }}
         else
           make ${{ matrix.make_target }}
         fi
         cp bbpPairings.exe ${{ matrix.artifact_name }}
+
+    - name: Check that the Linux binary runs on older systems
+      if: startsWith(matrix.os, 'ubuntu-')
+      run: |
+        binary=${{ matrix.artifact_name }}
+        readelf -nW "$binary" | grep 'ISA needed' || true
+        if readelf -nW "$binary" | grep -q 'ISA needed:.*x86-64-v[234]'; then
+          echo "::error::$binary needs an x86-64 ISA level above the baseline"
+          exit 1
+        fi
+        newest_glibc=$(readelf -VW "$binary" | grep -oE 'GLIBC_[0-9]+\.[0-9]+' | sort -Vu | tail -1)
+        echo "Newest glibc version needed: $newest_glibc"
+        if [ "$(printf '%s\nGLIBC_2.39\n' "$newest_glibc" | sort -V | tail -1)" != GLIBC_2.39 ]; then
+          echo "::error::$binary needs $newest_glibc, newer than glibc 2.39"
+          exit 1
+        fi
 
     - name: Run tests on Windows
       if: matrix.os == 'windows-latest'
