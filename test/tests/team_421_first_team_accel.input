@@ -1,0 +1,34 @@
+012 Team pairing
+142 7
+152 W
+192 FIDE_TEAM_TYPEA_MP_GP_BAKU
+320  2.0  2.0   0   0   0   0   0   0   0
+362 TW 2.0   TD 1.0   TL 0.0
+310   1 Team 1                                           2.0    2.0   1     1    2
+310   2 Team 2                                           2.0    2.0   2     3    4
+310   3 Team 3                                           0.0    0.0   3     5    6
+310   4 Team 4                                           0.0    0.0   4     7    8
+310   5 Team 5                                           0.0    0.0   5     9   10
+310   6 Team 6                                           1.0    1.0   6    11   12
+310   7 Team 7                                           2.0    2.0   7    13   14
+310   8 Team 8                                           1.0    1.0   8    15   16
+001    1      Team 1 board 1                                                     1.0    1  0005 w 1
+001    2      Team 1 board 2                                                     1.0    2  0006 b 1
+001    3      Team 2 board 1                                                     1.0    3  0007 b 1
+001    4      Team 2 board 2                                                     1.0    4  0008 w 1
+001    5      Team 3 board 1                                                     0.0    5  0001 b 0
+001    6      Team 3 board 2                                                     0.0    6  0002 w 0
+001    7      Team 4 board 1                                                     0.0    7  0003 w 0
+001    8      Team 4 board 2                                                     0.0    8  0004 b 0
+001    9      Team 5 board 1                                                     0.0    9  0013 w 0
+001   10      Team 5 board 2                                                     0.0   10  0014 b 0
+001   11      Team 6 board 1                                                     0.0   11  0015 b 0
+001   12      Team 6 board 2                                                     1.0   12  0016 w 1
+001   13      Team 7 board 1                                                     1.0   13  0009 b 1
+001   14      Team 7 board 2                                                     1.0   14  0010 w 1
+001   15      Team 8 board 1                                                     1.0   15  0011 w 1
+001   16      Team 8 board 2                                                     0.0   16  0012 b 0
+250  2.0        1   1    1    4
+250  2.0        2   2    1    4
+250  1.0        3   3    1    4
+250  1.0        4   4    1    4

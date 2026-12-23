@@ -41,6 +41,12 @@ Key structural differences from C.04.3 (Dutch, individuals):
 - **§1.4 PAB** — odd team count → one team gets PAB: no opponent, no colour, **draw** MP and
   draw GP (unless regs say otherwise; same value for all PABs).
 - **§1.5 Floater** — a team that plays an opponent with a **different score**.
+
+**Acceleration (C.04.7, record 250).** Virtual points are part of the score wherever the pairing
+reads it: the scoregroups (C.04.7 art. 1.5), the floaters of the previous round (§1.5, judged on
+the virtual points of that round) and the first-team (§4.2.1 primary score, §4.2.2 secondary
+score). §1.2.1 makes the "primary score" and the "score" one term, so none of these reads
+standings points alone.
 - **§1.6 Colour Difference (CD)**
   - §1.6.1 A team "had" a colour in a match iff the match was **actually played** and the
     **board-1 player** was scheduled that colour.

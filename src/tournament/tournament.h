@@ -219,6 +219,12 @@ namespace tournament
      * the core having to know the field is here.
      */
     std::vector<points> secondaryScoreByRound{ };
+    /**
+     * Round-indexed virtual points of the secondary score (record 250), the
+     * counterpart of `accelerations` for the primary score. They are added
+     * only for the round being paired, as `accelerations` is.
+     */
+    std::vector<points> secondaryAccelerations{ };
 
     /**
      * What each round contributed to the primary score, in order. A team's

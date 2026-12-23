@@ -15,6 +15,7 @@ multi-board teams for aggregation.
 | §1.3 match result by game points, boards forfeited each way included | team_13_board_forfeits |
 | §1.3 a match neither team scored in (0-0) is lost by both | team_13_nil_match |
 | §1.5 a team that took a bye did not float | team_35_upfloater |
+| §1.5 floaters judged on the pairing score, virtual points included ([C7]) | team_15_float_accel |
 | §1.7.2 a strong preference survives the last round | team_172_typeB_lastround |
 | record 162 game points of a declared bye | team_162_bye_gamepoints |
 | §1.4 PAB = draw points | team_bye_lowscore, team_c2_doublebye |
@@ -39,7 +40,9 @@ multi-board teams for aggregation.
 | §3.6 identifier / split-half / monotonic | team_round1, team_split6 |
 | §4.1 initial colour (W / B) | (all) / team_col_initialB |
 | §4.2.1 first-team by primary score | team_round2, team_c4_bracket |
+| §4.2.1 first-team by the pairing score, virtual points included | team_421_first_team_accel |
 | §4.2.2 first-team by secondary (game points) | team_42_secondary |
+| §4.2.2 secondary score with record 250 virtual game points | team_42_secondary_accel |
 | §4.2.3 first-team by TPN | team_round1, team_split6 |
 | §4.3.1 both unplayed → TPN parity | team_round1, team_split6, team_col_initialB |
 | §4.3.2 grant the only preference | team_col_onepref, team_col_lasttwo |

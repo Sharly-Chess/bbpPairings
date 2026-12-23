@@ -1158,10 +1158,23 @@ namespace fileformats
               team.accelerations[r] = primaryAccel;
             }
           }
-          if (config.useSecondaryForColour
-                && a.roundStart <= rounds && rounds <= a.roundEnd)
+          if (config.useSecondaryForColour && secondaryAccel)
           {
-            team.secondaryScore += secondaryAccel;
+            if (a.roundStart <= rounds && rounds <= a.roundEnd)
+            {
+              team.secondaryScore += secondaryAccel;
+            }
+            if (team.secondaryAccelerations.size() <= a.roundEnd)
+            {
+              team.secondaryAccelerations.resize(a.roundEnd + 1u, 0u);
+            }
+            for (
+              tournament::round_index r = a.roundStart;
+              r <= a.roundEnd;
+              ++r)
+            {
+              team.secondaryAccelerations[r] = secondaryAccel;
+            }
           }
         }
       }

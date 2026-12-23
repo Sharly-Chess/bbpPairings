@@ -134,10 +134,13 @@ namespace swisssystems
 
       /**
        * A team's primary score as it stood `roundsBack` rounds before the end of
-       * what has been played. The rounds are summed from what each contributed,
-       * because the total is in the competition's primary basis while getPoints
-       * answers in match points: subtracting one from the other would only
-       * agree when match points are the primary score.
+       * what has been played, virtual points included. The rounds are summed
+       * from what each contributed, because the total is in the competition's
+       * primary basis while getPoints answers in match points: subtracting one
+       * from the other would only agree when match points are the primary
+       * score. The virtual points are those of that round (C.04.7 art. 1.5):
+       * the score a floater is judged on is the one its scoregroup was built
+       * on, as scoreOf gives it for the round being paired.
        */
       tournament::points scoreBefore(
         const tournament::Player &team,
@@ -156,6 +159,12 @@ namespace swisssystems
           ++r)
         {
           total += team.primaryScoreByRound[r];
+        }
+        const tournament::round_index round =
+          tournament.playedRounds - roundsBack;
+        if (round < team.accelerations.size())
+        {
+          total += team.accelerations[round];
         }
         return total;
       }
@@ -466,10 +475,11 @@ namespace swisssystems
       // ----- §4 Colour Allocation ---------------------------------------------
 
       /**
-       * The secondary score as it stood before the round being paired. The
-       * total the file gives is the whole tournament's, which is what the
-       * pairing of the next round wants; the checker re-pairs earlier rounds
-       * and must see only what had been scored by then.
+       * The secondary score as it stood before the round being paired, with
+       * that round's secondary virtual points (record 250). The total the file
+       * gives is the whole tournament's, which is what the pairing of the next
+       * round wants; the checker re-pairs earlier rounds and must see only
+       * what had been scored by then.
        */
       tournament::points secondaryScoreSoFar(
         const tournament::Player &team,
@@ -486,6 +496,10 @@ namespace swisssystems
           ++r)
         {
           total += team.secondaryScoreByRound[r];
+        }
+        if (tournament.playedRounds < team.secondaryAccelerations.size())
+        {
+          total += team.secondaryAccelerations[tournament.playedRounds];
         }
         return total;
       }
