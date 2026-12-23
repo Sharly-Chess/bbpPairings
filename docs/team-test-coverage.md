@@ -31,6 +31,7 @@ multi-board teams for aggregation.
 | §3.3.2 bracket by bracket, top scoregroup first | team_35_upfloater, team_c4_bracket |
 | §3.5.2/.3/.4 upfloater sets, lexicographic by TPN | team_35_upfloater, team_c2_forfeit |
 | §3.5.5 the first legal set complying with [C6]/[C7] | team_35_upfloater |
+| §2.3.3 [C6] waived when an earlier bracket emptied the following scoregroup | team_233_c6_emptied_group |
 | §2.3.4 [C7] on the primary score, not on match points | team_35_c7_gamepoints |
 | §3.6.2 the bottoms ordered by their tops | team_36_bottom_order |
 | C.04.2 §3.5 a rematch after a match nobody played | team_35_rematch |
@@ -72,6 +73,10 @@ paths execute and the resulting pairings were verified against the spec. They ar
 inert in the last two rounds — a three-round fixture never weighs them. Isolating them would
 require longer multi-round fields with several equally-good legal sets differing only in float
 history. Not yet built as dedicated decisive tests.
+
+`[C6]`'s waiver is decisive in team_233_c6_emptied_group: an earlier bracket empties the
+following scoregroup, and the set the waiver lets through differs from the one `[C6]` would take
+for the scoregroup below.
 
 `[C7]` is now decisive in team_35_c7_gamepoints, where the bracket takes the team that did not
 float over the one with the smaller pairing number.

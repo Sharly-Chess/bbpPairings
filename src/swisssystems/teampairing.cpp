@@ -971,7 +971,8 @@ namespace swisssystems
 
       /**
        * [C6] §2.3.3: unless the following scoregroup is now empty — every one of
-       * its teams having been taken as an upfloater — what is left of it must
+       * its teams having become an upfloater, in this set or in an earlier
+       * bracket ("became or are upfloaters") — what is left of it must
        * still be pairable ([C1], [C3]) with the fewest upfloaters of its own
        * ([C4]), which is none when it is even and one when it is odd. Only that
        * one scoregroup is involved, whatever lower group the upfloaters came
@@ -1552,11 +1553,14 @@ namespace swisssystems
        * those that cannot be legal or cannot do better than the best so far.
        *
        * `remaining` is the residents and everything still to be paired below
-       * them, in §1.2 order.
+       * them, in §1.2 order. `roundTeams` is every team paired this round
+       * (the PAB team left out, §3.3.2 step 1): the scoregroups of [C6] are
+       * read from it, not from what is left.
        */
       bool selectUpfloaters(
         const TeamList &residents,
         const TeamList &remaining,
+        const TeamList &roundTeams,
         const TeamConfig &config,
         const bool isLastRound,
         const bool skipFloatHistory,
@@ -1576,9 +1580,24 @@ namespace swisssystems
             lower.push_back(team); // §3.5.1
           }
         }
-        const bool hasFollowing = !lower.empty();
-        const tournament::points followingScore =
-          hasFollowing ? scoreOf(*lower.front(), tournament) : residentScore;
+        // [C6] §2.3.3 names "the following scoregroup", and art. 1.3.1 makes a
+        // scoregroup "all the teams with the same score": the next score below
+        // the residents' among the round's teams, whether or not an earlier
+        // bracket has taken its teams. When it did, "all the teams in the
+        // following scoregroup ... are upfloaters (thus this scoregroup is now
+        // empty)", and [C6] is waived rather than passed on to the scoregroup
+        // after it. checkC6 and leastC6 find no team left at that score.
+        bool hasFollowing = false;
+        tournament::points followingScore = residentScore;
+        for (const tournament::Player *const team : roundTeams)
+        {
+          const tournament::points score = scoreOf(*team, tournament);
+          if (score < residentScore && (!hasFollowing || score > followingScore))
+          {
+            followingScore = score;
+            hasFollowing = true;
+          }
+        }
 
         // [C4]: every number below the fewest the residents can be paired
         // with leaves every set unpairable, and the search would only find
@@ -1910,6 +1929,7 @@ namespace swisssystems
           !selectUpfloaters(
             residents,
             remaining,
+            pairTeams,
             config,
             isLastRound,
             skipFloatHistory,

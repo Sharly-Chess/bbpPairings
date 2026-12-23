@@ -81,8 +81,13 @@ standings points alone.
 - `[C4]` (§2.3.1) Minimise the number of upfloaters.
 - `[C5]` (§2.3.2) Minimise the score differences (descending order) in pairs involving
   upfloaters, i.e. maximise upfloater scores (ascending order).
-- `[C6]` (§2.3.3) Unless the following scoregroup is now empty, choose upfloaters so that
-  `[C1]`, `[C3]`, `[C4]` are satisfiable in the bracket where that scoregroup is paired.
+- `[C6]` (§2.3.3) "Unless all the teams in the following scoregroup became or are upfloaters
+  (thus this scoregroup is now empty), choose the set of upfloaters so that criteria [C1], [C3]
+  and [C4] are complied with in the bracket where that scoregroup is paired." A scoregroup is
+  "all the teams with the same score" (§1.3.1), so the following scoregroup is the next score
+  below the residents' among the round's paired teams. When an earlier bracket has already taken
+  all its teams up, they "are upfloaters" and `[C6]` is waived; it does not pass to the
+  scoregroup after it.
 - `[C7]` (§2.3.4) Except in the last two rounds, minimise the number of upfloaters that were
   floaters in the previous round.
 - `[C8]` (§2.3.5) Minimise the number of teams whose colour preference (if any) is unfulfilled.
